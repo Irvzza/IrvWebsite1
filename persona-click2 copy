@@ -1,0 +1,17 @@
+    </main>
+
+    <audio id="clickSound" src="persona-click.mp3" preload="auto"></audio>
+
+    <script>
+        const clickSound = document.getElementById("clickSound");
+
+        document.querySelectorAll("nav a").forEach(button => {
+            button.addEventListener("click", function () {
+                clickSound.currentTime = 0;
+                clickSound.play();
+            });
+        });
+    </script>
+
+</body>
+</html>

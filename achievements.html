@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achievements | Irv John Wong</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 45px 25px;
+            color: white;
+            font-family: Arial, sans-serif;
+            background: #080d24;
+            overflow-x: hidden;
+        }
+
+        .background-video {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -3;
+            opacity: 0.7;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 18, 55, 0.45);
+            z-index: -2;
+        }
+
+        .achievements-page {
+            width: min(100%, 1000px);
+            margin: auto;
+        }
+
+        .page-title {
+            display: inline-block;
+            margin: 0 0 25px 4%;
+            padding: 18px 28px;
+            color: white;
+            font-family: 'Press Start 2P', cursive;
+            font-size: clamp(1.4rem, 4vw, 2.5rem);
+            background: linear-gradient(135deg, #779de7, #233d91);
+            border: 3px solid white;
+            box-shadow:
+                8px 8px 0 #516fbe,
+                0 0 25px #bcd7ff;
+            transform: rotate(-3deg);
+            text-shadow:
+                0 0 6px white,
+                0 0 15px #bcd7ff;
+        }
+
+        .intro {
+            max-width: 680px;
+            margin: 0 0 45px 5%;
+            color: #e9f2ff;
+            line-height: 1.8;
+            text-shadow: 0 0 5px #101832;
+        }
+
+        .achievement-list {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            width: 90%;
+            margin: auto;
+        }
+
+        .achievement-list::before {
+            content: "";
+            position: absolute;
+            left: 28px;
+            top: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                #dceaff,
+                #7194df,
+                #dceaff
+            );
+            box-shadow: 0 0 15px #bcd7ff;
+        }
+
+        .achievement-card {
+            position: relative;
+            margin-left: 70px;
+            padding: 25px 30px;
+            border: 3px solid white;
+            background: linear-gradient(
+                135deg,
+                rgba(91, 128, 211, 0.95),
+                rgba(20, 38, 95, 0.96)
+            );
+            box-shadow:
+                8px 8px 0 #516fbe,
+                0 0 20px rgba(188, 215, 255, 0.8);
+            transform: rotate(-1deg);
+            transition: 0.3s;
+        }
+
+        .achievement-card:nth-child(even) {
+            transform: rotate(1deg);
+            background: linear-gradient(
+                135deg,
+                rgba(40, 65, 140, 0.96),
+                rgba(14, 27, 70, 0.96)
+            );
+        }
+
+        .achievement-card:hover {
+            transform: scale(1.03) rotate(0deg);
+            box-shadow:
+                10px 10px 0 #dceaff,
+                0 0 30px #dceaff;
+        }
+
+        .achievement-card::before {
+            content: "✦";
+            position: absolute;
+            left: -62px;
+            top: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 48px;
+            height: 48px;
+            color: #1a2b65;
+            font-size: 1.5rem;
+            background: #dceaff;
+            border: 3px solid white;
+            border-radius: 50%;
+            box-shadow:
+                0 0 15px #dceaff,
+                0 0 25px #7194df;
+        }
+
+        .achievement-card h2 {
+            margin-top: 0;
+            color: white;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1rem;
+            line-height: 1.6;
+            text-shadow: 0 0 10px #dceaff;
+        }
+
+        .achievement-card p {
+            color: #eef4ff;
+            line-height: 1.7;
+        }
+
+        .date {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 7px 12px;
+            color: #172653;
+            font-weight: bold;
+            background: #dceaff;
+            border: 2px solid white;
+            box-shadow: 3px 3px 0 #516fbe;
+        }
+
+        .back-button {
+            display: block;
+            width: fit-content;
+            margin: 65px 5% 20px auto;
+            padding: 15px 24px;
+            color: #172653;
+            font-weight: bold;
+            text-decoration: none;
+            border: 3px solid white;
+            background: #dceaff;
+            box-shadow:
+                7px 7px 0 #516fbe,
+                0 0 18px #bcd7ff;
+            transform: rotate(2deg);
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            color: white;
+            background: #233d91;
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 30px 15px;
+            }
+
+            .page-title,
+            .intro {
+                margin-left: 0;
+            }
+
+            .achievement-list {
+                width: 100%;
+            }
+
+            .achievement-card {
+                margin-left: 55px;
+                padding: 22px;
+            }
+
+            .achievement-list::before {
+                left: 18px;
+            }
+
+            .achievement-card::before {
+                left: -48px;
+                width: 38px;
+                height: 38px;
+                font-size: 1rem;
+            }
+
+            .back-button {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- You may change this to your own background video -->
+    <video class="background-video" autoplay muted loop playsinline>
+        <source src="BLueS.mp4" type="video/mp4">
+    </video>
+
+    <main class="achievements-page">
+
+        <h1 class="page-title">ACHIEVEMENTS</h1>
+
+        <p class="intro">
+            A collection of milestones, accomplishments, and experiences that
+            represent my growth as a student and junior web developer.
+        </p>
+
+        <section class="achievement-list">
+
+            <article class="achievement-card">
+                <span class="date">2026</span>
+                <h2>FIRST PERSONAL WEBSITE</h2>
+                <p>
+                    Created my own personal website using HTML, CSS, animations,
+                    background videos, and interactive navigation, all i can say is that im proud of it.
+                </p>
+            </article>
+
+            <article class="achievement-card">
+                <span class="date">2025</span>
+                <h2>SCHOOL ACHIEVEMENTS</h2>
+                <p>
+                    My school awards, certficicates.
+                    
+                </p>
+            </article>
+
+            <article class="achievement-card">
+                <span class="date">2024</span>
+                <h2>Senior-HighSchool Projects</h2>
+                <p>
+                    Senior-High School Projects that we have accomplished.
+                    
+                </p>
+            </article>
+
+            <article class="achievement-card">
+                <span class="date">2023</span>
+                <h2>Junior-High School Projects</h2>
+                <p>
+                    Junior-High School Projects that we worked hard for. 
+                    
+                </p>
+            </article>
+
+        </section>
+
+        <a class="back-button" href="index.html">
+            ← BACK TO HOME
+        </a>
+
+    </main>
+<audio id="backHomeSound" src="back-home-click.mp3" preload="auto"></audio>
+
+<script>
+    const backHomeSound = document.getElementById("backHomeSound");
+    const backHomeButton = document.querySelector(".back-button");
+
+    if (backHomeButton) {
+        backHomeButton.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            const homePage = this.href;
+
+            backHomeSound.currentTime = 0;
+
+            backHomeSound.play().then(() => {
+                setTimeout(() => {
+                    window.location.href = homePage;
+                }, 250);
+            }).catch(() => {
+                window.location.href = homePage;
+            });
+        });
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Irv John Wong</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            color: white;
+            font-family: Arial, sans-serif;
+            background: #080d24;
+            overflow: hidden;
+        }
+
+        .background-video {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -3;
+            opacity: 0.55;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(
+                    rgba(10, 20, 55, 0.55),
+                    rgba(8, 13, 36, 0.72)
+                );
+            z-index: -2;
+        }
+
+        .contact-page {
+            position: relative;
+            width: min(100%, 1000px);
+            min-height: 600px;
+        }
+
+        .contact-title {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            z-index: 3;
+            transform: translateX(-50%) rotate(-3deg);
+            padding: 15px 28px;
+            color: white;
+            font-family: 'Press Start 2P', cursive;
+            font-size: clamp(1.3rem, 4vw, 2.3rem);
+            background: #263f91;
+            border: 3px solid white;
+            box-shadow:
+                8px 8px 0 #6689d9,
+                0 0 20px #bcd7ff;
+            text-shadow:
+                0 0 6px white,
+                0 0 15px #a9c5ff;
+        }
+
+        .contact-subtitle {
+            position: absolute;
+            top: 125px;
+            left: 50%;
+            width: 90%;
+            transform: translateX(-50%);
+            color: #e7efff;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        .command {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 320px;
+            min-height: 90px;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(
+                135deg,
+                #6d91e0,
+                #1b2f73
+            );
+            border: 3px solid white;
+            box-shadow:
+                7px 7px 0 #4969b1,
+                0 0 18px #9bbcff;
+            transition: 0.3s ease;
+        }
+
+        .command:hover {
+            z-index: 5;
+            color: #142454;
+            background: #dceaff;
+            transform: scale(1.08) rotate(0deg);
+            box-shadow:
+                9px 9px 0 #4969b1,
+                0 0 30px white;
+        }
+
+        .icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            color: #172653;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border: 3px solid white;
+            border-radius: 50%;
+            background: #dceaff;
+        }
+
+        .command-text strong {
+            display: block;
+            margin-bottom: 7px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.75rem;
+        }
+
+        .command-text small {
+            font-size: 0.85rem;
+        }
+
+        .email-one {
+            top: 235px;
+            left: 30px;
+            transform: rotate(-6deg);
+        }
+
+        .email-two {
+            top: 235px;
+            right: 30px;
+            transform: rotate(5deg);
+        }
+
+        .message {
+            top: 390px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+        }
+
+        .back-button {
+            position: absolute;
+            right: 20px;
+            bottom: 10px;
+            padding: 13px 20px;
+            color: #172653;
+            font-weight: bold;
+            text-decoration: none;
+            border: 3px solid white;
+            background: #dceaff;
+            box-shadow:
+                6px 6px 0 #4969b1,
+                0 0 15px #bcd7ff;
+            transform: rotate(2deg);
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            color: white;
+            background: #263f91;
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        @media (max-width: 750px) {
+            body {
+                overflow-y: auto;
+            }
+
+            .contact-page {
+                min-height: auto;
+                padding-top: 150px;
+                padding-bottom: 90px;
+            }
+
+            .contact-title {
+                top: 20px;
+                white-space: nowrap;
+            }
+
+            .contact-subtitle {
+                top: 105px;
+            }
+
+            .command {
+                position: relative;
+                top: auto;
+                left: auto;
+                right: auto;
+                width: 100%;
+                max-width: 360px;
+                margin: 25px auto;
+                transform: rotate(-2deg);
+            }
+
+            .email-two {
+                transform: rotate(2deg);
+            }
+
+            .message {
+                transform: rotate(-2deg);
+            }
+
+            .back-button {
+                position: relative;
+                right: auto;
+                bottom: auto;
+                display: block;
+                width: fit-content;
+                margin: 45px auto 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <video class="background-video" autoplay muted loop playsinline>
+        <source src="aboutbg.mp4" type="video/mp4">
+    </video>
+
+    <main class="contact-page">
+
+        <h1 class="contact-title">CONTACT ME</h1>
+
+        <p class="contact-subtitle">
+            Choose a contact option below if you would like to reach out to me.
+        </p>
+
+        <a
+            class="command email-one"
+            href="mailto:riotvertyessir@gmail.com"
+        >
+            <span class="icon">✉</span>
+
+            <span class="command-text">
+                <strong>EMAIL ONE</strong>
+                <small>riotvertyessir@gmail.com</small>
+            </span>
+        </a>
+
+        <a
+            class="command email-two"
+            href="mailto:wongbro2008@gmail.com"
+        >
+            <span class="icon">✉</span>
+
+            <span class="command-text">
+                <strong>EMAIL TWO</strong>
+                <small>wongbro2008@gmail.com</small>
+            </span>
+        </a>
+
+        <a
+            class="command message"
+            href="mailto:riotvertyessir@gmail.com?subject=Hello%20Irv"
+        >
+            <span class="icon">✦</span>
+
+            <span class="command-text">
+                <strong>SEND MESSAGE</strong>
+                <small>Contact me through email</small>
+            </span>
+        </a>
+
+        <a class="back-button" href="index.html">
+            ← BACK TO HOME
+        </a>
+
+    </main>
+<audio id="backHomeSound" src="persona-click copy.mp3" preload="auto"></audio>
+
+<script>
+    const backHomeSound = document.getElementById("backHomeSound");
+    const backHomeButton = document.querySelector(".back-button");
+
+    if (backHomeButton) {
+        backHomeButton.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            const homePage = this.href;
+
+            backHomeSound.currentTime = 0;
+
+            backHomeSound.play().then(() => {
+                setTimeout(() => {
+                    window.location.href = homePage;
+                }, 250);
+            }).catch(() => {
+                window.location.href = homePage;
+            });
+        });
+    }
+</script>
+</body>
+</html>
